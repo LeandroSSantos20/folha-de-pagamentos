@@ -118,7 +118,7 @@ void listarFuncionarios(Empresa *empresa)
     }
 }
 
-//Função para limpar a lista que conterá todos os funcionários cadastrados
+//Função para limpar a lista que contem todos os funcionários cadastrados
 void limparFuncionarios(Empresa *empresa)
 {
     Funcionario *atual = empresa->inicio;
