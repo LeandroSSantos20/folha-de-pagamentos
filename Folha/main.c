@@ -6,7 +6,7 @@
 #include <unistd.h>
 #include "configura_empresa.c"
 
-//struct que auxiliará na hora de contratar um funcionário
+//struct que auxiliará na hora de cadastrar um funcionário
 typedef struct{
     int id;
     char nome[100];
