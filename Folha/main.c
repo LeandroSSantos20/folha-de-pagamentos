@@ -24,7 +24,8 @@ int main(){
     int opcao;
     bool loop = true;
     dadosContrato contrato;
-    Empresa *empresa = criarEmpresa();
+    Empresa *empresa = criarEmpresa(); //cria a empresa
+    extrairFuncionarios(empresa); //extrairá os funcionários cadastrados na empresa
 
     do{
         printf("\n========MENU PRINCIPAL========\n");
@@ -79,6 +80,7 @@ int main(){
             
         case 2:
             //aqui será referente à função de listar os funcionários
+            listarFuncionarios(empresa);
             break;
         case 3:
             //aqui será referente à função de pagamento do funcionário

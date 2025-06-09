@@ -9,7 +9,7 @@ struct Funcionario{
     char nome[100];
     char cargo[100];
     float salario;
-    int planoSaude; //se tiver plano de saúde, terá o valor 1. Caso contrário, terá o valor 0;
+    int planoSaude; //se tiver plano de saúde, terá o valor 1. Caso contrário, terá o valor 2;
 
     struct Funcionario *prox;
 };
@@ -26,6 +26,7 @@ Empresa *criarEmpresa()
         printf("\nERRO: A Empresa nao foi criada.\n");
         exit(0);
     }
+    construir->inicio = NULL;
     return construir;
 }
 
@@ -56,7 +57,7 @@ void extrairFuncionarios(Empresa *empresa)
         token = strtok(NULL, "|");
         atual->salario = atof(token);
 
-        token = strtok(NULL, "|");
+        token = strtok(NULL, "\n");
         atual->planoSaude = atoi(token);
 
         atual->prox = empresa->inicio;
@@ -73,7 +74,7 @@ void cadastrarFuncionario(Empresa *empresa, int id, const char *nome, const char
         return;
     }
 
-    FILE *arquivo = fopen("funcionairos_cadastrados.txt", "a");
+    FILE *arquivo = fopen("funcionarios_cadastrados.txt", "a");
     if(not arquivo){
         printf("ERRO: O arquivo nao foi criado.\n");
     }
@@ -107,7 +108,7 @@ void listarFuncionarios(Empresa *empresa)
     printf("\n========FUNCIONARIOS CADASTRADOS========\n");
     Funcionario *atual = empresa->inicio;
     while(atual){
-        printf("ID: %i\nNome: %s\nCargo: %s\nSalario: %f\nPlano de saude: ", atual->id, atual->nome,atual->cargo, atual->salario);
+        printf("ID: %i\nNome: %s\nCargo: %s\nSalario: %f\nPlano de saude: ", atual->id, atual->nome, atual->cargo, atual->salario);
 
         if(atual->planoSaude == 1){
             printf("Sim\n");
@@ -115,6 +116,7 @@ void listarFuncionarios(Empresa *empresa)
             printf("Nao\n");
         }
         printf("----------------------------------\n");
+        atual = atual->prox;
     }
 }
 
