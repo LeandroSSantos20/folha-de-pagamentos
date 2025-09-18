@@ -133,6 +133,6 @@ void limparFuncionarios(Empresa *empresa)
     while(atual != NULL){
         free(atual);
         atual = empresa->inicio;
-        empresa->inicio = atual->prox;
+        empresa->inicio = atual->prox; //nesta parte aqui, você poderia colocar como sendo também assim: empresa->inicio = empresa->prox.
     }
 }
