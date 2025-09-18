@@ -66,7 +66,7 @@ void extrairFuncionarios(Empresa *empresa)
     fclose(arquivo);
 }
 
-//Função para armazenar os dados do fucionário cadastrado tanto no arquivo quanto na lista
+//Função para armazenar os dados do fucionário cadastrado tanto no arquivo .txt quanto na lista
 void cadastrarFuncionario(Empresa *empresa, int id, const char *nome, const char *cargo, float salario, int planoSaude)
 {
     if(empresa == NULL){
